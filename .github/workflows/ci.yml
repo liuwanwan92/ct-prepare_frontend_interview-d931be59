@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Format check
+        run: pnpm run format:check
+
+      - name: Markdown lint
+        run: pnpm run lint:md
+
+      - name: Link check
+        run: pnpm run lint:links
+
+      - name: Sidebar validation
+        run: pnpm run lint:sidebar
+
+      - name: Build docs
+        run: pnpm run docs:build
