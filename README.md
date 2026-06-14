@@ -41,68 +41,18 @@ CLAUDE CODE와 협업하여 이 핸드북을 개선한 실제 과정을 담은 �
 
 ## contribute
 
-### 개발 환경 설정
-
-**필수 도구**: Node.js v22 이상, pnpm
+이 핸드북은 **루트의 `.md` 파일이 유일한 원본(SSOT)** 입니다. `docs/`는 `scripts/sync-docs.js`가 자동 생성하므로 **직접 수정하지 마세요**(커밋 시 덮어써집니다). 커밋하면 pre-commit 훅과 CI가 포맷·링크·사이드바·빌드를 검증합니다.
 
 ```bash
-# ① 클론 받기 / 포크 받기
-$ git clone https://github.com/junh0328/prepare_frontend_interview.git
-$ cd prepare_frontend_interview
-
-# ② 의존성 설치
+# 필수 도구: Node.js v22+, pnpm
 $ pnpm install
-
-# ③ 로컬 개발 서버로 미리보기 (http://localhost:5173)
-$ pnpm run docs:dev
+$ pnpm run docs:dev   # http://localhost:5173 미리보기
 ```
 
-### 배포 구조
+> 📖 **콘텐츠를 추가/수정하기 전에 [기여 가이드(CONTRIBUTING.md)](./CONTRIBUTING.md)를 먼저 읽어주세요.**
+> 어느 파일을 고쳐야 하는지(루트 vs `docs/`), 미리보기 함정, pre-commit이 막힐 때의 원인과 해결, 새 문서 추가 시 등록 위치, 커밋 메시지 규칙까지 실패 사례 중심으로 정리되어 있습니다.
 
-이 레포지토리는 VitePress + Vercel로 배포됩니다.
-
-```
-루트 .md 파일 수정 → (pre-commit hook) → docs/ 자동 동기화 → push/PR → Vercel 자동 배포
-```
-
-- **배포 사이트**: https://prepare-frontend-interview.vercel.app/
-- **루트의 `.md` 파일이 원본**입니다. `docs/` 디렉토리는 자동 생성되므로 직접 수정하지 마세요.
-- **커밋 시 pre-commit hook**이 자동 실행됩니다 (포맷팅 → 린트 → docs/ 동기화). 린트 에러가 있으면 커밋이 차단됩니다.
-- **PR을 올리면 Vercel Preview**가 자동 생성되어, 병합 전에 배포 결과를 미리 확인할 수 있습니다.
-
-### 콘텐츠 수정 방법
-
-① 루트의 `.md` 파일에 내용 추가 또는 변경하기
-
-```
-ex)
-
-- [타입과 인터페이스 🔥](#타입과-인터페이스) >>> [xxx](#xxx) 마크다운 구조
-
-  - 타입스크립트를 왜 쓰나요? (본인이 느낀점)
-  - 타입과 인터페이스의 차이를 아나요?
-  - 제네릭이란?
-```
-
-② 목차에도 해당 내용 추가하기
-
-```
-ex)
-
-- `타입과 인터페이스 🔥` >>> 백틱 내부에 제목 그대로 표시 `xxx`
-
-  - 타입스크립트를 왜 쓰나요? (본인이 느낀점)
-  - 타입과 인터페이스의 차이를 아나요?
-  - 프로젝트 진행 시에 어떤 상황에서 타입을 쓰고 어떤 상황에서 인터페이스를 썼나요?
-```
-
-③ 이슈 생성 및 PR 날리기
-
-예시 이슈: (https://github.com/junh0328/prepare_frontend_interview/issues/6)
-
-```
-템플릿을 작성해 두었으니, 해당 예시 이슈에 맞춰 작성해주시면 됩니다!
-```
+기여 절차 예시 이슈: https://github.com/junh0328/prepare_frontend_interview/issues/6
 
 ## <a href="./cs.md">① Computer Science</a>
 
