@@ -41,6 +41,8 @@ CLAUDE CODE와 협업하여 이 핸드북을 개선한 실제 과정을 담은 �
 
 ## contribute
 
+> **📖 상세 가이드**: 콘텐츠 수정, 새 섹션 추가, 커밋/PR 워크플로우, 자주 하는 실수와 해결법은 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참조하세요.
+
 ### 개발 환경 설정
 
 **필수 도구**: Node.js v22 이상, pnpm
@@ -103,6 +105,8 @@ ex)
 ```
 템플릿을 작성해 두었으니, 해당 예시 이슈에 맞춰 작성해주시면 됩니다!
 ```
+
+> 💡 **`docs/` 직접 수정 금지**, **앵커 링크 규칙**, **사이드바 동기화**, **CI와 로컬의 차이** 등 자세한 내용은 [CONTRIBUTING.md](./CONTRIBUTING.md)에 정리되어 있습니다.
 
 ## <a href="./cs.md">① Computer Science</a>
 
